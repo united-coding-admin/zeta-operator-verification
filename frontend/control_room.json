@@ -1,0 +1,84 @@
+{
+  "universe_control": [
+    {
+      "ticker": "OKLO",
+      "name": "Oklo Inc.",
+      "primary_state": "OPTIONALITY_CLUSTER",
+      "secondary_state": "REGULATORY_MOAT_EXPANSION",
+      "decision": "ESCALATE_FOR_MORE_EVIDENCE",
+      "drift_score": 41,
+      "witness_count": 1
+    }
+  ],
+  "decision_console": {
+    "ticker": "OKLO",
+    "name": "Oklo Inc.",
+    "primary_state": "OPTIONALITY_CLUSTER",
+    "secondary_state": "REGULATORY_MOAT_EXPANSION",
+    "decision": "ESCALATE_FOR_MORE_EVIDENCE",
+    "drift_score": 41,
+    "fragility_score": 2,
+    "failure_mode": "Event normalization insufficient (1)",
+    "semantic_stability": "FRAGILE"
+  },
+  "proof_panel": {
+    "witnesses": [
+      {
+        "claim_supported": "Regulatorischer Pfad vorhanden",
+        "source": "SEC Filing",
+        "strength": 0.8,
+        "alternative_rejected": "Nur Story"
+      }
+    ],
+    "invariants": [
+      {
+        "name": "Bedeutungsinvariante",
+        "status": "stable",
+        "reason": "Stabil klassifiziert"
+      },
+      {
+        "name": "Witness-Invariante",
+        "status": "stable",
+        "reason": "Claim ist bezeugt"
+      },
+      {
+        "name": "Closure-Invariante",
+        "status": "stable",
+        "reason": "Im gültigen Raum"
+      },
+      {
+        "name": "Scaling-H1",
+        "status": "stable",
+        "reason": "Nichtlinearität plausibel"
+      },
+      {
+        "name": "Scaling-H2",
+        "status": "stable",
+        "reason": "Kostenentkopplung plausibel"
+      },
+      {
+        "name": "Scaling-H3",
+        "status": "fragile",
+        "reason": "Moat im Aufbau"
+      },
+      {
+        "name": "Scaling-H4",
+        "status": "fragile",
+        "reason": "Pfad noch früh"
+      }
+    ],
+    "rejected_alternatives": [
+      "Nur Story"
+    ],
+    "drift_alerts": [
+      "execution fragility drift"
+    ],
+    "thesis_versions": []
+  },
+  "tactical_layer": {
+    "setup_state": "SETUP_NOT_READY",
+    "entry_readiness": "NOT_READY",
+    "liquidity": "UNKNOWN",
+    "risk": "MEDIUM"
+  }
+}

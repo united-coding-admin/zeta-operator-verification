@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SnapOS Control Room</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#111; color:#eee; margin:0; }
+    .toolbar { display:flex; gap:8px; padding:10px; background:#191919; border-bottom:1px solid #333; }
+    input, select { background:#222; color:#eee; border:1px solid #444; padding:6px; border-radius:6px; }
+    .grid { display:grid; grid-template-columns: 1.3fr 1.4fr 1.3fr; gap:10px; padding:10px; }
+    .panel { background:#1d1d1d; border:1px solid #333; border-radius:8px; padding:10px; }
+    .bottom { margin:10px; }
+    table { width:100%; font-size:12px; border-collapse: collapse; }
+    th, td { border-bottom:1px solid #333; padding:4px; text-align:left; }
+    .badge { padding:2px 6px; border-radius:6px; font-size:11px; }
+    .TIER_A_PASS { background:#1e7f3f; }
+    .TIER_B_WATCH { background:#7f6a1e; }
+    .REJECT { background:#7f1e1e; }
+    .ESCALATE_FOR_MORE_EVIDENCE, .UNKNOWN { background:#555; }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <input id="search" placeholder="Search ticker/name" />
+    <select id="decisionFilter">
+      <option value="ALL">All decisions</option>
+      <option value="TIER_A_PASS">TIER_A_PASS</option>
+      <option value="TIER_B_WATCH">TIER_B_WATCH</option>
+      <option value="REJECT">REJECT</option>
+      <option value="ESCALATE_FOR_MORE_EVIDENCE">ESCALATE_FOR_MORE_EVIDENCE</option>
+      <option value="UNKNOWN">UNKNOWN</option>
+    </select>
+  </div>
+  <div class="grid">
+    <section class="panel"><h3>Universe Control</h3><div id="universe"></div></section>
+    <section class="panel"><h3>Decision Console</h3><pre id="decision"></pre></section>
+    <section class="panel"><h3>Proof Panel</h3><pre id="proof"></pre></section>
+  </div>
+  <section class="panel bottom"><h3>Tactical Layer</h3><pre id="tactical"></pre></section>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+[
+  {
+    "company": {
+      "ticker": "OKLO",
+      "name": "Oklo Inc.",
+      "market_cap": 3800000000,
+      "avg_dollar_volume": 21000000,
+      "primary_state": "OPTIONALITY_CLUSTER",
+      "secondary_state": "REGULATORY_MOAT_EXPANSION"
+    },
+    "events": [
+      {"event_type": "regulatory_moat", "raw_fact": "site preparation approved", "source_rank": 1, "ambiguity_level": 0.2}
+    ],
+    "witnesses": [
+      {
+        "claim_supported": "Regulatorischer Pfad vorhanden",
+        "source": "SEC Filing",
+        "strength": 0.8,
+        "alternative_rejected": "Nur Story"
+      }
+    ],
+    "invariants": [
+      {"name": "Bedeutungsinvariante", "status": "stable", "reason": "Stabil klassifiziert"},
+      {"name": "Witness-Invariante", "status": "stable", "reason": "Claim ist bezeugt"},
+      {"name": "Closure-Invariante", "status": "stable", "reason": "Im gültigen Raum"},
+      {"name": "Scaling-H1", "status": "stable", "reason": "Nichtlinearität plausibel"},
+      {"name": "Scaling-H2", "status": "stable", "reason": "Kostenentkopplung plausibel"},
+      {"name": "Scaling-H3", "status": "fragile", "reason": "Moat im Aufbau"},
+      {"name": "Scaling-H4", "status": "fragile", "reason": "Pfad noch früh"}
+    ],
+    "drift": {"drift_score": 41, "drift_types": ["execution fragility drift"]}
+  }
+]
