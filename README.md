@@ -1,57 +1,85 @@
 # zeta-operator-verification
 
+## SnapOS Jackpot Engine – Umsetzung nach Spezifikation
+
+Aktueller Stand:
+- Modulare Harness-Pipeline (Events → State → Invariants → Witnesses → Drift → Decision)
+- Fail-Close Decision Policy
+- CLI für Batch-Auswertung
+- SQLite Audit Trail + Thesis Versioning (neu)
+
+## Wie geht es weiter nach Spezifikation?
+
+### 1) Bereits umgesetzt
+- `HarnessOrchestrator` mit Modulfluss
+- Kritische Invariantenprüfung
+- Drift-basierte Gates
+- Persistenz von Entscheidungen und Thesis-Versionen
+
+### 2) Nächste direkte Ausbaustufe (v1.1)
+1. **Connector-Layer**
+   - OpenFIGI Mapping Adapter
+   - SEC EDGAR Filing Adapter
+   - Fundamentals/Insider Adapter
+2. **Typed Event Normalizer**
+   - Rohquellen -> kanonische Eventtypen
+3. **State History API**
+   - Differenzen zwischen Thesis-Versionen
+4. **Escalation Queue**
+   - automatische Konfliktfälle für Human Review
+5. **Frontend Control Room**
+   - Universe / Decision / Proof / Tactical Panels
+
+### 3) Lokaler Run
+```bash
+pytest -q
+PYTHONPATH=src python -m snappos_engine.cli --input data/sample_companies.json
+PYTHONPATH=src python -m snappos_engine.cli --input data/sample_companies.json --persist --db data/snappos_engine.db
+```
+
+## Vorherige Repository-Info
 **A formal operator-theoretic framework for verifying the Riemann Hypothesis via spectral analysis.**
 
----
 
-## Project Description
+Weitere Roadmap: `docs/implementation_progress.md`
 
-This repository contains the implementation and formal verification of a spectral approach to the Riemann Hypothesis (RH).  
-The method is based on the construction of a compact, self-adjoint operator \( H \) on a weighted Hilbert space, whose spectrum corresponds to the imaginary parts of the nontrivial zeros of the Riemann zeta function \( \zeta(s) \).
 
-The core idea is a realization of the Hilbert–Pólya conjecture through Mellin convolution with a modular-type kernel.  
-All analytic components are defined rigorously, and the proof architecture supports both numerical simulation and Coq-based formalization.
+### Frontend MVP
 
----
+```bash
+PYTHONPATH=src python -m snappos_engine.cli --input data/sample_companies.json --export-control-room frontend/control_room.json
+python -m http.server 8080 --directory frontend
+```
+Then open `http://localhost:8080`.
 
-## Goals
 
-- Define the operator \( H \colon f \mapsto \int_0^\infty \Phi(xy)f(y)dy \) with kernel \( \Phi(x) \)
-- Show that \( \operatorname{Spec}(H) = \{ \gamma_n \} \) if and only if \( \zeta(1/2 + i\gamma_n) = 0 \)
-- Verify compactness, self-adjointness, and spectral completeness of \( H \)
-- Implement a numerical scheme for eigenvalue approximation
-- Formalize the key operator and functional identities in Coq
-- Support reproducibility and proof traceability
+Runbook: `docs/api_hardening_ux_runbook.md`
 
----
 
-## Directory Structure
-├── README.md            ← You are here
-├── /src/                ← Coq source files (Phi.v, OperatorH.v, Mellin.v, etc.)
-├── /notes/              ← LaTeX manuscripts, including full operator-based RH paper
-├── /scripts/            ← Numerical experiments (e.g. Python/Mathematica for eigenvalues)
-├── /examples/           ← Input/output examples for simulation or Coq test cases
-├── /docs/               ← Additional documentation, future integration with arXiv submission
+API Setup Guide: `docs/api_access_setup.md`
 
----
 
-## Status
+Production Checklist: `docs/production_readiness_checklist.md`
 
-- ✅ Operator kernel defined (`Phi`)
-- ✅ Initial numerical simulation tested
-- ⏳ Coq formalization started (`src/ZetaOperator.v`)
-- 📌 Ongoing: Mellin transform module, spectral proofs, and automation
 
----
+### Daily Motivation Report
 
-## Contact
+```bash
+PYTHONPATH=src python -m snappos_engine.cli --input data/sample_companies.json --export-daily-report reports/daily_report.md
+```
 
-Maintainer: Marko Chalupa  
-If you'd like to contribute, verify, or critique:  
-Feel free to [open an issue](https://github.com/united-coding-admin/zeta-operator-verification/issues) or fork the repo.
 
----
+### Delta Report (State/Decision Changes)
 
-> _“Mathematics is the art of giving the same name to different things.”_  
-> — Henri Poincaré
+```bash
+PYTHONPATH=src python -m snappos_engine.cli --input data/sample_companies.json --export-delta-report reports/delta_report.md --previous-evaluations data/sample_companies.json
+```
 
+
+GitHub Sync Guide: `docs/github_sync_guide.md`
+
+
+Download Guide: `docs/download_guide.md`
+
+
+Environment Usage Guide: `docs/environment_usage.md`
